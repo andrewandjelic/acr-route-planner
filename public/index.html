@@ -52,6 +52,13 @@
           <input id="date" type="date">
           <span class="field-hint" id="date-hint">Used to check construction and street closures that day.</span>
         </label>
+        <label class="field field-check">
+          <input id="explore" type="checkbox">
+          <span>
+            <span class="field-label">Explore new roads</span>
+            <span class="field-hint">Skip the club's proven rides and route new loops, even into areas the club hasn't ridden. Expect more to review and scout.</span>
+          </span>
+        </label>
         <details id="notices" class="notices hidden">
           <summary id="notices-summary">City notices</summary>
           <ul id="notices-list"></ul>
@@ -61,7 +68,7 @@
           <label class="field">
             <span class="field-label">Length of brand-new loops: <output id="target-val">14.5 mi</output></span>
             <input id="target" type="range" min="8" max="24" step="0.5" value="14.5">
-            <span class="field-hint">Only used when no proven ride passes near the shop. Proven rides keep their own length.</span>
+            <span class="field-hint">Used in Explore mode, or when no proven ride passes near the shop. Proven rides keep their own length.</span>
           </label>
           <label class="field">
             <span class="field-label">Routing rules for new sections</span>
@@ -135,6 +142,7 @@
 
   <h3>The idea</h3>
   <p>ACR rides are loops from a meeting spot that stop for coffee in the last third of the ride. Instead of inventing streets, the planner starts from <strong>proven rides</strong> — <span id="help-library"></span> — and splices your coffee shop into one that passes nearby. When no proven ride from your start passes the shop, it routes a new loop and tells you so.</p>
+  <p><strong>Explore new roads</strong> skips the proven rides and routes fresh loops that are free to leave the club's usual streets. The same safety checks run, with two differences: busy roads the club has never ridden show as Review instead of Blocked, and any route with more than a mile of new roads is marked Review so a leader scouts it first.</p>
 
   <h3>Reading a route</h3>
   <ul class="help-list">

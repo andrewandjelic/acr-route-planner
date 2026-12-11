@@ -78,10 +78,11 @@ export function routeIdentity(c) {
     : c.base ? 'adapted' : 'generated');
   if (kind === 'as-ridden' && !c.edited) tags.push({ text: 'As ridden', tone: 'good', tip: 'This proven route already passes the shop - geometry kept exactly as the leader drew it.' });
   if (kind === 'adapted') tags.push({ text: 'Adapted', tone: 'neutral', tip: 'A proven route with the coffee shop spliced into the loop.' });
+  if (kind === 'explore') tags.push({ text: 'Explore', tone: 'warn', tip: 'Routed from scratch and allowed onto roads the club hasn\'t ridden. Scout new sections before publishing.' });
   if (kind === 'generated') tags.push({ text: 'Generated', tone: 'warn', tip: 'No proven route passes near this shop, so this loop was routed from scratch. Review every turn.' });
   if (c.reversed) tags.push({ text: 'Reversed', tone: 'warn', tip: 'Ridden in the opposite direction from the original. Check turns and one-way streets.' });
   if (c.edited) tags.push({ text: 'Edited', tone: 'neutral', tip: 'You changed this route with the editing tools. Undo steps back through every edit.' });
-  const name = kind === 'generated' ? (c.name || 'Generated loop').replace(/^ACR loop via /, '') : raw;
+  const name = kind === 'generated' || kind === 'explore' ? (c.name || 'New loop').replace(/^ACR (loop|explore) via /, '') : raw;
   return { name, tags, kind };
 }
 

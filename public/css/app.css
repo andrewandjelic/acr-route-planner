@@ -101,6 +101,10 @@ select, input[type=text], input:not([type]), input[type=date] {
 }
 select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
+.field-check { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+.field-check input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.field-check .field-label { margin-bottom: 0; color: var(--ink); }
+.field-check .field-hint { margin-top: 2px; }
 
 /* coffee-shop picker */
 .combo { position: relative; }

@@ -1354,7 +1354,9 @@ function safetyCheck(roadMiles, corridorHits, unfamiliarBigMi, extras = {}) {
     `${trunkMi.toFixed(2)} mi on a highway or highway ramp. The group can't ride there.`,
     rowPts(r => /^(motorway|trunk)/.test(r.hw))));
   const bigPts = () => rowPts(r => /^(primary|primary_link|secondary)$/.test(r.hw) && !familiarAt(r.lat, r.lon));
-  if (unfamiliarBigMi > 0.6) checks.push(check('block', 'roads', 'Uses busy roads the club has never ridden',
+  if (extras.explore && unfamiliarBigMi > 0.2) checks.push(check('warn', 'roads', 'Uses busy roads the club has never ridden',
+    `${unfamiliarBigMi.toFixed(1)} mi on major roads that no past coffee ride uses. Explore mode lets these through: scout them for traffic and shoulders before the ride.`, bigPts()));
+  else if (unfamiliarBigMi > 0.6) checks.push(check('block', 'roads', 'Uses busy roads the club has never ridden',
     `${unfamiliarBigMi.toFixed(1)} mi on major roads that no past coffee ride uses. Busy roads the club already rides are fine.`, bigPts()));
   else if (unfamiliarBigMi > 0.2) checks.push(check('warn', 'roads', 'Short stretch on an unfamiliar busy road',
     `${unfamiliarBigMi.toFixed(1)} mi on a major road no past coffee ride uses.`, bigPts()));
@@ -1392,6 +1394,16 @@ function safetyCheck(roadMiles, corridorHits, unfamiliarBigMi, extras = {}) {
   if (known.length) checks.push(check('info', 'crossing', `Crosses a highway at ${known.length} proven spot${known.length > 1 ? 's' : ''}`,
     'The club has crossed here before.', known.map(c => ({ lat: c.lat, lon: c.lon }))));
   return { checks, ...summarizeChecks(checks) };
+}
+
+// Explore mode: say how much of the route is new ground. Anything past a
+// mile of roads no coffee ride has used is Review - nobody has scouted it.
+function exploreCheck(coords, miles) {
+  const newMi = +(miles * (1 - familiarity(coords))).toFixed(1);
+  if (newMi >= 1) return check('warn', 'explore', `About ${newMi} mi on roads no coffee ride has used`,
+    'Explore route: the planner checked road types, club rules and crossings, but nobody has ridden these roads with the group. Scout them before publishing.');
+  return check('info', 'explore', 'Explore route, mostly on familiar roads',
+    `Only about ${newMi} mi is new to the club.`);
 }
 
 function arterialCheck(art) {
@@ -1513,7 +1525,7 @@ function screenRows(rows) {
 const GENERATED = new Map();
 function remember(name, coords, rows = [], meta = {}) {
   const token = crypto.randomBytes(8).toString('hex');
-  GENERATED.set(token, { name, coords, rows, at: Date.now(), startKey: meta.startKey || null });
+  GENERATED.set(token, { name, coords, rows, at: Date.now(), startKey: meta.startKey || null, explore: !!meta.explore });
   if (GENERATED.size > (HOSTED ? 400 : 80)) { // shared by every visitor when hosted
     const oldest = [...GENERATED.entries()].sort((a, b) => a[1].at - b[1].at)[0][0];
     GENERATED.delete(oldest);
@@ -1561,6 +1573,7 @@ async function buildCandidates(start, shop, profile, target, ctx = {}) {
   // ever been (e.g. west of MoPac), pull it back toward the anchor until it
   // sits on familiar ground.
   const inTerritory = p => {
+    if (ctx.explore) return p; // explore: let the loop go somewhere new
     let q = p;
     for (let t = 0; t < 8 && !familiarAt(q.lat, q.lon); t++) {
       q = { lat: q.lat + (anchor.lat - q.lat) * 0.22, lon: q.lon + (anchor.lon - q.lon) * 0.22 };
@@ -1588,15 +1601,15 @@ async function buildCandidates(start, shop, profile, target, ctx = {}) {
     const { hits: corridorHits, hitPoints, pointsBy } = corridorMiles(coords);
     const crossings = highwayCrossings(coords);
     const safety = safetyCheck(scr.roadMiles, corridorHits, scr.unfamiliarBigMi,
-      { ...scr, rows, crossings, corridorPoints: pointsBy });
+      { ...scr, rows, crossings, corridorPoints: pointsBy, explore: ctx.explore });
     // watch points: every signal/stop the ride passes through
     const watch = signalsAlong(coords);
     const art = arterialExposure(coords);
     const extra = contextChecks(coords, shop, pass, await ctx);
-    const checks = [...safety.checks, arterialCheck(art), ...extra.checks].filter(Boolean);
+    const checks = [...safety.checks, arterialCheck(art), ctx.explore && exploreCheck(coords, totalMiles), ...extra.checks].filter(Boolean);
     const sum = summarizeChecks(checks);
     return {
-      name: arcName, kind: 'generated', coords,
+      name: arcName, kind: ctx.explore ? 'explore' : 'generated', coords,
       miles: totalMiles, elevFt: totalElevFt,
       shopAtMi: pass.miles, shopFraction: pass.fraction,
       ...shopEta(pass.miles, pass.elevFt),
@@ -1609,7 +1622,7 @@ async function buildCandidates(start, shop, profile, target, ctx = {}) {
       effort: effortOf(totalMiles, totalElevFt),
       withinEffort: withinEnvelope(totalMiles, totalElevFt),
       _repair: { hitPoints, sidewalks: sidewalkPoints(merged), unprovenX: crossings.filter(x => !x.familiar), bigRoads: unfamiliarBigPoints(merged) },
-      token: remember(`ACR loop via ${arcName}`, coords, rows, { startKey: start.key })
+      token: remember(`ACR ${ctx.explore ? 'explore' : 'loop'} via ${arcName}`, coords, rows, { startKey: start.key, explore: ctx.explore })
     };
   }
 
@@ -1656,7 +1669,7 @@ async function buildCandidates(start, shop, profile, target, ctx = {}) {
   // safe first, then least arterial time (busy mornings), then most-familiar
   ok.sort((a, b) => (b.safe - a.safe)
     || (Math.round(a.arterialMi * 2) - Math.round(b.arterialMi * 2))
-    || (b.familiarity - a.familiarity)
+    || (ctx.explore ? a.familiarity - b.familiarity : b.familiarity - a.familiarity)
     || (Math.abs(a.miles - target) - Math.abs(b.miles - target)));
   return ok;
 }
@@ -2029,6 +2042,7 @@ app.get('/api/plan', async (req, res) => {
     const target = Math.min(30, Math.max(5, +req.query.target || ENVELOPE.medianMiles));
     // construction + news load while the routes are being built
     const ctxBase = planContext(req, profile);
+    const explore = req.query.explore === '1';
 
     const seen = new Set();
     // A route from another meeting spot would publish the wrong start - the
@@ -2037,8 +2051,9 @@ app.get('/api/plan', async (req, res) => {
     const measure = r => { const m = effectiveDistToShop(r, shop.lat, shop.lon); return { r, d: m.eff, rawD: m.dist }; };
     const near = x => x.rawD <= MAX_SPLICE_MI && x.d <= MAX_SPLICE_MI;
     let usingFallback = false;
-    let poolRanked = LIBRARY.filter(r => r.tier === 'coffee' && fromStart(r)).map(measure).filter(near);
-    if (!poolRanked.length) {
+    // Explore skips the library: the point is a route the club hasn't ridden
+    let poolRanked = explore ? [] : LIBRARY.filter(r => r.tier === 'coffee' && fromStart(r)).map(measure).filter(near);
+    if (!poolRanked.length && !explore) {
       usingFallback = true;
       poolRanked = LIBRARY.filter(r => r.tier === 'other' && fromStart(r)).map(measure).filter(near);
     }
@@ -2067,11 +2082,13 @@ app.get('/api/plan', async (req, res) => {
     };
     if (adapted.length) return res.json({ mode: 'proven', ...meta, candidates: adapted });
 
-    const candidates = await buildCandidates(start, shop, profile, target, ctxDone);
-    if (!candidates.length) return res.status(502).json({ error: 'no proven route nearby and all generation attempts failed' });
+    const candidates = await buildCandidates(start, shop, profile, target, { ...ctxDone, explore });
+    if (!candidates.length) return res.status(502).json({ error: explore ? 'Couldn\'t route any new loops to this shop. Try again in a minute.' : 'no proven route nearby and all generation attempts failed' });
     res.json({
-      mode: 'generated', ...meta,
-      note: `No proven coffee ride from ${start.name} passes near this shop, so these loops were routed from scratch.`,
+      mode: explore ? 'explore' : 'generated', ...meta,
+      note: explore
+        ? `Explore mode: new loops from ${start.name}, not pulled back onto roads the club already rides.`
+        : `No proven coffee ride from ${start.name} passes near this shop, so these loops were routed from scratch.`,
       candidates: candidates.map(c => ({ ...c, coords: undefined, geometry: c.coords }))
     });
   } catch (e) { res.status(502).json({ error: e.message }); }
@@ -2117,10 +2134,10 @@ async function routeReport(name, coords, shop, rows = [], ctx = {}, from = {}) {
   const live = liveRows(rows, coords);
   const scr = screenRows(live);
   const safety = safetyCheck(scr.roadMiles, corr.hits, scr.unfamiliarBigMi,
-    { ...scr, rows: live, crossings, corridorPoints: corr.pointsBy });
+    { ...scr, rows: live, crossings, corridorPoints: corr.pointsBy, explore: from.explore });
   const art = arterialExposure(coords);
   const extra = contextChecks(coords, shop, pass, ctx);
-  const checks = [...safety.checks, arterialCheck(art), ...extra.checks].filter(Boolean);
+  const checks = [...safety.checks, arterialCheck(art), from.explore && exploreCheck(coords, miles), ...extra.checks].filter(Boolean);
   return {
     name, miles, elevFt,
     shopAtMi: pass.miles, shopFraction: pass.fraction,
@@ -2135,7 +2152,7 @@ async function routeReport(name, coords, shop, rows = [], ctx = {}, from = {}) {
     effort: effortOf(miles, elevFt),
     withinEffort: withinEnvelope(miles, elevFt),
     geometry: coords,
-    token: remember(name, coords, live, { startKey: from.startKey })
+    token: remember(name, coords, live, { startKey: from.startKey, explore: from.explore })
   };
 }
 
@@ -2167,8 +2184,8 @@ app.get('/api/extend', async (req, res) => {
       let r = Math.max(0.5, addMiles / 2.4);
       for (let iter = 0; iter < 3; iter++) {
         let via = offsetPoint(midPt, axis + side, r);
-        // pull into club territory
-        for (let t = 0; t < 8 && !familiarAt(via.lat, via.lon); t++)
+        // pull into club territory (explore routes may go somewhere new)
+        for (let t = 0; t < 8 && !g.explore && !familiarAt(via.lat, via.lon); t++)
           via = { lat: via.lat + (midPt.lat - via.lat) * 0.22, lon: via.lon + (midPt.lon - via.lon) * 0.22 };
         try {
           const seg = await brouter([A, via, B], profile);

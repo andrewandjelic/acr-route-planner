@@ -248,9 +248,12 @@ async function plan() {
   const label = known ? known.name : q.split(',')[0];
   const seq = ++state.requestSeq;
 
-  setBusy(true, [[0, 'Finding the coffee shop…'], [2, 'Looking for proven rides that pass the shop…'],
-    [6, 'Splicing the coffee stop into each ride…'], [18, 'Checking safety rules and construction…'],
-    [40, 'Still working — the routing service can be slow…']]);
+  setBusy(true, $('explore').checked
+    ? [[0, 'Finding the coffee shop…'], [2, 'Routing new loops in four directions…'],
+      [30, 'Checking safety rules and construction…'], [60, 'Still working — new loops take a minute or two…']]
+    : [[0, 'Finding the coffee shop…'], [2, 'Looking for proven rides that pass the shop…'],
+      [6, 'Splicing the coffee stop into each ride…'], [18, 'Checking safety rules and construction…'],
+      [40, 'Still working — the routing service can be slow…']]);
   try {
     const shop = known && known.lat != null ? known
       : await api.geocode(known ? known.address : q).catch(e => {
@@ -258,7 +261,8 @@ async function plan() {
       });
     const p = await api.plan({
       start: $('start').value, lat: shop.lat, lon: shop.lon,
-      date: $('date').value, profile: $('profile').value, target: $('target').value
+      date: $('date').value, profile: $('profile').value, target: $('target').value,
+      explore: $('explore').checked ? '1' : null
     });
     if (seq !== state.requestSeq) return;
     p.shopLabel = label;
@@ -278,7 +282,9 @@ async function plan() {
     const count = k => verdicts.filter(v => v === k).length;
     const tally = [['ready', 'ready'], ['review', 'to review'], ['blocked', 'blocked']]
       .filter(([k]) => count(k)).map(([k, w]) => `${count(k)} ${w}`).join(', ');
-    toast(p.mode === 'proven'
+    toast(p.mode === 'explore'
+      ? `${p.note} ${tally}.`
+      : p.mode === 'proven'
       ? `Found ${p.candidates.length} route${p.candidates.length > 1 ? 's' : ''} from proven rides: ${tally}.`
       : `${p.note || 'No proven ride fits, so these loops were routed from scratch.'} ${tally}.`, p.mode === 'proven' ? 'ok' : 'info', 6000);
     writeHash();
@@ -497,11 +503,13 @@ function download() {
 // ---------------------------------------------------------------------------
 function writeHash() {
   const h = new URLSearchParams({ start: $('start').value, shop: $('shop').value.trim(), date: $('date').value });
+  if ($('explore').checked) h.set('explore', '1');
   history.replaceState(null, '', `#${h}`);
 }
 function fromHash(fromEvent) {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.get('shop')) return;
+  $('explore').checked = h.get('explore') === '1';
   if (h.get('start') && [...$('start').options].some(o => o.value === h.get('start'))) $('start').value = h.get('start');
   if (h.get('date') && h.get('date') !== $('date').value) {
     $('date').value = h.get('date');

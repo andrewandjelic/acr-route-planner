@@ -90,6 +90,7 @@ To stop paying, delete the app: `fly apps destroy <app-name>`.
 Then adjust if needed and download the GPX. In Strava: Create Route → Import → choose the file.
 
 - **Editing:** click the selected route to add a handle and drag it onto another street. Right-click a handle to remove it. Click a HWY marker to avoid that crossing. Every change can be undone (Ctrl+Z / Ctrl+Y). Edits never cut out the coffee stop.
+- **Explore new roads:** tick it to skip the proven rides and route fresh loops that may leave the club's usual streets (a new area, or a different way to a familiar shop). The safety checks still run. Two things change: busy roads the club has never ridden show as Review instead of Blocked, and a route with more than a mile of new roads is marked Review so a leader scouts it first. Explore takes a minute or two.
 - **Sharing:** the page URL (`#start=…&shop=…&date=…`) re-runs the same plan.
 - The **?** button explains the rules, the checks, and the map symbols.
 - The previous UI is at `/classic/`.
