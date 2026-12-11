@@ -23,7 +23,10 @@ if (process.env.ACR_ADMIN === '1' && HOSTED) console.warn('ACR_ADMIN ignored: th
 app.disable('x-powered-by');
 if (process.env.ACR_TRUST_PROXY === '1') app.set('trust proxy', 1);
 app.use((req, res, next) => {
-  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin' });
+  // strict-origin-when-cross-origin, not same-origin: OpenStreetMap's tile
+  // servers block map tiles requested without a Referer (their usage policy).
+  // Other sites only ever see the planner's address, never the page or plan.
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
   next();
 });
 if (HOSTED) {
