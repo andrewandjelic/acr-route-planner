@@ -1,0 +1,10 @@
+# GitHub builds its "Download ZIP" from the stored (LF) files, so the line
+# endings each platform's launcher needs are set here.
+*.cmd     text eol=crlf
+*.command text eol=lf
+*.sh      text eol=lf
+*.gpx     -diff
+
+# Route files are committed without the rider's name and Strava profile link
+# (tools/gpx-public.js; needs the git config lines written at its top).
+routes/*.gpx filter=gpx-public

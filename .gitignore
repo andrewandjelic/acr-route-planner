@@ -1,0 +1,47 @@
+node_modules/
+.claude/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Kept on the maintainer's computer only
+# ---------------------------------------------------------------------------
+# Personal GPS tracks (the maintainer's and the ride leader's Strava activities)
+activities/
+activities-leader/
+# Maintainer scripts: they read the private Discord / Strava exports kept here
+scripts/
+# Shared routes that aren't Friday coffee rides (never loaded by the planner)
+routes-other/
+# Ride drafts and announcement work
+exports/
+# Screenshots from the audit (30 MB)
+docs/screenshots/
+# Who shared which route on Discord
+docs/ROUTE-COVERAGE.md
+
+# Scratch downloads and old copies in the project root
+/*.out
+/*.geojson
+/wz_*.json
+/dtapi.js
+/dtx.js
+/server.before-*.js
+
+# data/: only the files the planner reads while it runs are shared.
+# Everything else (raw OSM downloads, Discord messages, ingest notes,
+# draft GPX) stays local.
+data/*
+!data/rides.csv
+!data/route-curation.json
+!data/avoid-corridors.json
+!data/highways.json
+!data/launches-bridge.json
+!data/signals.json
+!data/parking.json
+!data/regroup-spots.json
+!data/arterials.json
+!data/river.json
+!data/acr.brf
+!data/shop-coords.json

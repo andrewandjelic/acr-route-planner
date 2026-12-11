@@ -1,0 +1,841 @@
+{
+ "a hole coffee|2312 morelos st, austin, tx 78702": {
+  "lat": 30.2616605,
+  "lon": -97.7157761
+ },
+ "afuga|31 navasota st ste 100, austin, tx 78702": {
+  "lat": 30.2531987,
+  "lon": -97.7323656
+ },
+ "alfred|111 e cesar chavez st, austin, tx 78701": {
+  "lat": 30.2635437,
+  "lon": -97.743574
+ },
+ "amity's coffee|2513 san antonio st, austin, tx 78705": {
+  "lat": 30.290066,
+  "lon": -97.74189
+ },
+ "ani's day & night|7107 e riverside dr, austin, tx 78741": {
+  "lat": 30.2218087,
+  "lon": -97.695956
+ },
+ "atx market|6801 airport blvd, austin, tx 78752": {
+  "lat": 30.3340418,
+  "lon": -97.7164977
+ },
+ "barley bean atx|3600 s lamar blvd, austin, tx 78704": {
+  "lat": 30.2391904,
+  "lon": -97.7889109
+ },
+ "barleybean|2805 san jacinto blvd, austin, tx 78705": {
+  "lat": 30.291503,
+  "lon": -97.734872
+ },
+ "barrett's|713 w st johns ave, austin, tx 78752": {
+  "lat": 30.3388139,
+  "lon": -97.7167791
+ },
+ "batch|3220 manor rd, austin, tx 78723": {
+  "lat": 30.287169,
+  "lon": -97.7031306
+ },
+ "bennu|2001 e martin luther king jr blvd, austin, tx 78702": {
+  "lat": 30.2797935,
+  "lon": -97.7196249
+ },
+ "bennu|109 jacob fontaine ln suite 600, austin, tx 78752": {
+  "lat": 30.3245688,
+  "lon": -97.7151688
+ },
+ "besame|2401 winsted ln, austin, tx 78703": {
+  "lat": 30.2927815,
+  "lon": -97.7601954
+ },
+ "best friend coffee|10901 domain dr, austin, tx 78758": {
+  "lat": 30.3950577,
+  "lon": -97.7258799
+ },
+ "bike to work day (the meteor)|2110 s congress ave, austin, tx 78704": {
+  "lat": 30.2427495,
+  "lon": -97.752547
+ },
+ "black cat coffee|603 w live oak st, austin, tx 78704": {
+  "lat": 30.244413,
+  "lon": -97.75809
+ },
+ "black sheep coffee|w 6th st &, guadalupe st, austin, tx 78701": {
+  "lat": 30.2742471,
+  "lon": -97.7443508
+ },
+ "bottega|2100 robert browning st, austin, tx 78723": {
+  "lat": 30.2988563,
+  "lon": -97.7016712
+ },
+ "bouldin creek|1900 s 1st st, austin, tx 78704": {
+  "lat": 30.2464916,
+  "lon": -97.7567921
+ },
+ "brb coffee atx|3501 guadalupe st, austin, tx 78705": {
+  "lat": 30.301384,
+  "lon": -97.738652
+ },
+ "brentwood social house|1601 w koenig ln, austin, tx 78756": {
+  "lat": 30.3322935,
+  "lon": -97.735135
+ },
+ "brew flora|3300 w anderson ln. suite 300, austin, tx 78757": {
+  "lat": 30.3622041,
+  "lon": -97.7423703
+ },
+ "brother friend|2213 poquito st #100, austin, tx 78722": {
+  "lat": 30.2837444,
+  "lon": -97.7208838
+ },
+ "buzz mill|1505 town creek dr, austin, tx 78741": {
+  "lat": 30.241707,
+  "lon": -97.7268913
+ },
+ "cabana club atx|5012 e 7th st, austin, tx 78702": {
+  "lat": 30.254332,
+  "lon": -97.6978024
+ },
+ "cafe crema|1834 e oltorf st, austin, tx 78741": {
+  "lat": 30.231833,
+  "lon": -97.7356112
+ },
+ "cafe creme|710 w cesar chavez st, austin, tx 78701": {
+  "lat": 30.2660164,
+  "lon": -97.7517064
+ },
+ "café nena'i|1700 montopolis dr, austin, tx 78741": {
+  "lat": 30.227273,
+  "lon": -97.702445
+ },
+ "cafe nenai|1700 montopolis dr, austin, tx 78741": {
+  "lat": 30.227273,
+  "lon": -97.702445
+ },
+ "café nose|1603 s congress ave, austin, tx 78704": {
+  "lat": 30.2473947,
+  "lon": -97.7500887
+ },
+ "cannon coffee|1901 w william cannon dr suite 165a, austin, tx 78745": {
+  "lat": 30.2020701,
+  "lon": -97.8059851
+ },
+ "caphe.in|3016 guadalupe st b175, austin, tx 78705": {
+  "lat": 30.2975076,
+  "lon": -97.7416509
+ },
+ "captain quackenbush|5326 menchaca rd, austin, tx 78745": {
+  "lat": 30.217802,
+  "lon": -97.796492
+ },
+ "cartel coffee lab|1813 e 6th st, austin, tx 78702": {
+  "lat": 30.2614669,
+  "lon": -97.722875
+ },
+ "cenote|1010 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.2605283,
+  "lon": -97.7337239
+ },
+ "centro|2348 guadalupe st, austin, tx 78705": {
+  "lat": 30.2873922,
+  "lon": -97.7419196
+ },
+ "cheri coffee & flowers|6726 burnet rd, austin, tx 78757": {
+  "lat": 30.343766,
+  "lon": -97.738812
+ },
+ "cherrywood coffee house|1400 e 38th 1/2 st, austin, tx 78722": {
+  "lat": 30.2935486,
+  "lon": -97.7160528
+ },
+ "civil goat|3423 guadalupe st, austin, tx 78705": {
+  "lat": 30.300981,
+  "lon": -97.7390053
+ },
+ "civil goat|2610 manor rd unit b, austin, tx 78722": {
+  "lat": 30.285341,
+  "lon": -97.7144848
+ },
+ "cloud nine|3400 comsouth dr #118, austin, tx 78744": {
+  "lat": 30.2125558,
+  "lon": -97.7201123
+ },
+ "coffee cartel|5313 manor rd, austin, tx 78723": {
+  "lat": 30.300552,
+  "lon": -97.6851501
+ },
+ "coffee cartel|1805 airport blvd, austin, tx 78702": {
+  "lat": 30.281519,
+  "lon": -97.7028135
+ },
+ "comadre panaderia|1204 cedar ave, austin, tx 78702": {
+  "lat": 30.2752893,
+  "lon": -97.7133299
+ },
+ "comunidad|1008 e 6th st, austin, tx 78702": {
+  "lat": 30.265191,
+  "lon": -97.7318
+ },
+ "corazon coffee|1701 e martin luther king jr blvd #103, austin, tx 78702": {
+  "lat": 30.2792428,
+  "lon": -97.7229114
+ },
+ "cosmic|121 pickle rd, austin, tx 78704": {
+  "lat": 30.227274,
+  "lon": -97.7630601
+ },
+ "cosmic|1300 e 4th st, austin, tx 78702": {
+  "lat": 30.262384,
+  "lon": -97.730117
+ },
+ "cuvee|2000 e 6th st, austin, tx 78702": {
+  "lat": 30.2615115,
+  "lon": -97.7209635
+ },
+ "cuvee|48 east ave, austin, tx 78701": {
+  "lat": 30.2564247,
+  "lon": -97.7388713
+ },
+ "dam coffee bar|609 clayton ln suite 100, austin, tx 78752": {
+  "lat": 30.3235853,
+  "lon": -97.7127773
+ },
+ "dark horse coffee|1209 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.259243,
+  "lon": -97.731937
+ },
+ "daydreamer|2513 seton ave, austin, tx 78705": {
+  "lat": 30.2900657,
+  "lon": -97.7434595
+ },
+ "daydreamer coffee|80 rainey st, austin, tx 78701": {
+  "lat": 30.2593673,
+  "lon": -97.7388631
+ },
+ "dear austin|2310 s lamar blvd #102, austin, tx 78704": {
+  "lat": 30.247544,
+  "lon": -97.7749073
+ },
+ "dear diary|1212 chicon st #103, austin, tx 78702": {
+  "lat": 30.27437,
+  "lon": -97.720226
+ },
+ "desnudo|2505 webberville rd, austin, tx 78702": {
+  "lat": 30.2630877,
+  "lon": -97.7137142
+ },
+ "desnudo|111 congress ave., austin, tx 78701": {
+  "lat": 30.2635437,
+  "lon": -97.7435004
+ },
+ "dog day coffee|6701 burnet rd #101, austin, tx 78757": {
+  "lat": 30.3420859,
+  "lon": -97.7382074
+ },
+ "dotty's cafe & gelato|6719 n lamar blvd, austin, tx 78752": {
+  "lat": 30.335315,
+  "lon": -97.7200498
+ },
+ "double trouble|103 n loop blvd e, austin, tx 78751": {
+  "lat": 30.2200189,
+  "lon": -97.6873551
+ },
+ "east end ballroom|4715 e 5th st., austin, tx 78702": {
+  "lat": 30.2528045,
+  "lon": -97.7021935
+ },
+ "easy tiger|6406 n interstate 35 frontage rd #1100, austin, tx 78752": {
+  "lat": 30.3087118,
+  "lon": -97.7113893
+ },
+ "el tigre|1614 e 12th st, austin, tx 78702": {
+  "lat": 30.27351,
+  "lon": -97.7223157
+ },
+ "epoch|221 w n loop blvd, austin, tx 78751": {
+  "lat": 30.3185317,
+  "lon": -97.7245043
+ },
+ "epoch|3900 far w blvd, austin, tx 78731": {
+  "lat": 30.357374,
+  "lon": -97.761092
+ },
+ "even keel|6519 n lamar blvd, austin, tx 78752": {
+  "lat": 30.3333175,
+  "lon": -97.721316
+ },
+ "fase café|211 e alpine rd ste 700a, austin, tx 78704": {
+  "lat": 30.225941,
+  "lon": -97.760391
+ },
+ "figure 8|1111 chicon st, austin, tx 78702": {
+  "lat": 30.266883,
+  "lon": -97.719949
+ },
+ "figure 8|4631 airport blvd # 125, austin, tx 78751": {
+  "lat": 30.3059645,
+  "lon": -97.7151191
+ },
+ "first light books|4300 speedway unit 104, austin, tx 78751": {
+  "lat": 30.3070731,
+  "lon": -97.7298576
+ },
+ "flat track|1619 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.258265,
+  "lon": -97.728351
+ },
+ "fleet|2427 webberville rd, austin, tx 78702": {
+  "lat": 30.2628481,
+  "lon": -97.7142906
+ },
+ "fleet coffee|2806 manor rd, austin, tx 78722": {
+  "lat": 30.285735,
+  "lon": -97.7115916
+ },
+ "flight path|5011 duval st, austin, tx 78751": {
+  "lat": 30.313783,
+  "lon": -97.719886
+ },
+ "flitch|641 tillery st, austin, tx 78702": {
+  "lat": 30.2578321,
+  "lon": -97.7057639
+ },
+ "fortune teller|5604 south congress ave. austin, tx 78745": {
+  "lat": 30.204611,
+  "lon": -97.775312
+ },
+ "foxtrot market|4818 burnet rd, austin, tx 78756": {
+  "lat": 30.319545,
+  "lon": -97.7395115
+ },
+ "foxtrot market|1804 s 1st st, austin, tx 78704": {
+  "lat": 30.247172,
+  "lon": -97.7561628
+ },
+ "freddo atx|2336 s congress ave, austin, tx 78704": {
+  "lat": 30.239209,
+  "lon": -97.753596
+ },
+ "freddoatx|2336 s congress ave, austin, tx 78704": {
+  "lat": 30.239209,
+  "lon": -97.753596
+ },
+ "freewheelin coffee|1910 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.2571286,
+  "lon": -97.7236539
+ },
+ "funky sol|2027 s lamar blvd, austin, tx 78704": {
+  "lat": 30.248211,
+  "lon": -97.7686804
+ },
+ "gati coffee bar|1512 holly st, austin, tx 78702": {
+  "lat": 30.2553041,
+  "lon": -97.7305637
+ },
+ "genuine joe|2001 w anderson ln., austin, tx 78757": {
+  "lat": 30.3540175,
+  "lon": -97.7273529
+ },
+ "ghoul coffee company|2324 e cesar chavez st #a, austin, tx 78702": {
+  "lat": 30.2551436,
+  "lon": -97.7183365
+ },
+ "golden hour|7731 menchaca rd suite 100, austin, tx 78745": {
+  "lat": 30.193816,
+  "lon": -97.810912
+ },
+ "granny's tacos|1401 e 7th st, austin, tx 78702": {
+  "lat": 30.264367,
+  "lon": -97.728032
+ },
+ "greater goods|2501 e 5th st., austin, tx 78702": {
+  "lat": 30.2576195,
+  "lon": -97.7150139
+ },
+ "halcyon|218 w 4th st, austin, tx 78701": {
+  "lat": 30.2667281,
+  "lon": -97.7450611
+ },
+ "hanks|5811 berkman dr, austin, tx 78723": {
+  "lat": 30.3121056,
+  "lon": -97.6921239
+ },
+ "haraz coffee house|500 w martin luther king jr blvd suite a, austin, tx 78701": {
+  "lat": 30.282501,
+  "lon": -97.743441
+ },
+ "high road deli & bar|915 w mary st, austin, tx 78704": {
+  "lat": 30.2479805,
+  "lon": -97.7620635
+ },
+ "hometown coffee|1101 springdale rd, austin, tx 78721": {
+  "lat": 30.273459,
+  "lon": -97.6901589
+ },
+ "hot l|400 josephine st, austin, tx 78704": {
+  "lat": 30.2621867,
+  "lon": -97.7593256
+ },
+ "houndstooth|2001 ed bluestein blvd, austin, tx 78721": {
+  "lat": 30.2597691,
+  "lon": -97.6753256
+ },
+ "idlewild coffee (sxsw)|1400 lavaca st, austin, tx 78701": {
+  "lat": 30.2770928,
+  "lon": -97.7427274
+ },
+ "intelligentsia|607 w 3rd st suite 0110, austin, tx 78701": {
+  "lat": 30.2666921,
+  "lon": -97.7499811
+ },
+ "jo's coffee|1300 s congress ave, austin, tx 78704": {
+  "lat": 30.2510136,
+  "lon": -97.7494048
+ },
+ "jo's coffee|1102 sabine st, austin, tx 78701": {
+  "lat": 30.2714224,
+  "lon": -97.7345358
+ },
+ "juan pelota|400 nueces st, austin, tx 78701": {
+  "lat": 30.268151,
+  "lon": -97.7492554
+ },
+ "kick butt|5775 airport blvd suite 725, austin, tx 78752": {
+  "lat": 30.3225009,
+  "lon": -97.7135656
+ },
+ "klerje coffee|1614 e 6th st #112, austin, tx 78702": {
+  "lat": 30.2629675,
+  "lon": -97.7256766
+ },
+ "kyoko coffee|6401 airport blvd, austin, tx 78752": {
+  "lat": 30.327269,
+  "lon": -97.714157
+ },
+ "la la land|1400 s congress ave ste a102, austin, tx 78704": {
+  "lat": 30.249952,
+  "lon": -97.74994
+ },
+ "la patisserie|602 w annie st, austin, tx 78704": {
+  "lat": 30.247733,
+  "lon": -97.7561332
+ },
+ "lau lau|3701 guadalupe st #106, austin, tx 78705": {
+  "lat": 30.3020896,
+  "lon": -97.7381311
+ },
+ "lazarus brewing|4803 airport blvd, austin, tx 78751": {
+  "lat": 30.3080035,
+  "lon": -97.7153389
+ },
+ "lazydaze coffee|3101 speedway, austin, tx 78705": {
+  "lat": 30.295348,
+  "lon": -97.73672
+ },
+ "lefty's day & night|1813 c e 6th st, austin, tx 78702": {
+  "lat": 30.266952,
+  "lon": -97.7388073
+ },
+ "little brother|1512 s congress ave, austin, tx 78704": {
+  "lat": 30.248317,
+  "lon": -97.750508
+ },
+ "littlefields|2401 winsted ln, austin, tx 78703": {
+  "lat": 30.2927815,
+  "lon": -97.7601954
+ },
+ "lola coffee|800 w 6th st #100, austin, tx 78701": {
+  "lat": 30.2707017,
+  "lon": -97.7507809
+ },
+ "lone man coffee|3111 w 35th st, austin, tx 78703": {
+  "lat": 30.313736,
+  "lon": -97.767652
+ },
+ "love lamp matcha|1601 barton springs rd, austin, tx 78704": {
+  "lat": 30.262097,
+  "lon": -97.761895
+ },
+ "luannes|1607 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.258172,
+  "lon": -97.728017
+ },
+ "lucky lab|2421 san antonio st, austin, tx 78705": {
+  "lat": 30.288567,
+  "lon": -97.742058
+ },
+ "lynnys atx|705 gunter st, austin, tx 78702": {
+  "lat": 30.257309,
+  "lon": -97.702695
+ },
+ "maaribu atx|1413 s 1st st, austin, tx 78704": {
+  "lat": 30.2504109,
+  "lon": -97.7545476
+ },
+ "maha|2324 s lamar blvd, austin, tx 78704": {
+  "lat": 30.247567,
+  "lon": -97.775864
+ },
+ "manana|1603 s congress ave, austin, tx 78704": {
+  "lat": 30.2473947,
+  "lon": -97.7500887
+ },
+ "manana|111 sandra muraida way suite #101, austin, tx 78703": {
+  "lat": 30.3278829,
+  "lon": -97.8295586
+ },
+ "mazúr coffee|4207 medical pkwy, austin, tx 78756": {
+  "lat": 30.3116395,
+  "lon": -97.7423041
+ },
+ "meanwhile|3901 promontory point dr, austin, tx 78744": {
+  "lat": 30.2085594,
+  "lon": -97.729776
+ },
+ "medici|1101 w lynn st, austin, tx 78703": {
+  "lat": 30.2795139,
+  "lon": -97.7594171
+ },
+ "medici|10727 domain dr, austin, tx 78758": {
+  "lat": 30.393537,
+  "lon": -97.725669
+ },
+ "medici roasting|1023 springdale rd suite 1a, austin, tx 78721": {
+  "lat": 30.2675565,
+  "lon": -97.6940148
+ },
+ "mercado sin nombre|408 n pleasant valley rd, austin, tx 78702": {
+  "lat": 30.25614,
+  "lon": -97.7116662
+ },
+ "merfolk|930 s congress ave ste 304c, austin, tx 78745": {
+  "lat": 30.2539302,
+  "lon": -97.7481593
+ },
+ "merit|222 west ave #120, austin, tx 78701": {
+  "lat": 30.267244,
+  "lon": -97.7520772
+ },
+ "meteor|2110 s congress ave, austin, tx 78704": {
+  "lat": 30.2427495,
+  "lon": -97.752547
+ },
+ "mi mundo|1701 e martin luther king jr blvd #103, austin, tx 78702": {
+  "lat": 30.2792428,
+  "lon": -97.7229114
+ },
+ "mica's burritos and coffee|4507 e martin luther king jr blvd bldg. 2, austin, tx 78721": {
+  "lat": 30.2850368,
+  "lon": -97.6834596
+ },
+ "minimo matcha|508 west ave, austin, tx 78701": {
+  "lat": 30.2700955,
+  "lon": -97.751134
+ },
+ "monkey nest|5353 burnet rd, austin, tx 78756": {
+  "lat": 30.327782,
+  "lon": -97.739643
+ },
+ "mozart's|3825 lake austin blvd, austin, tx 78703": {
+  "lat": 30.2952334,
+  "lon": -97.7843815
+ },
+ "mr brew|8606 research blvd, austin, tx 78757": {
+  "lat": 30.3620876,
+  "lon": -97.7177085
+ },
+ "muse coffee|5201 n lamar blvd, austin, tx 78751": {
+  "lat": 30.3196075,
+  "lon": -97.7300718
+ },
+ "muzzy's bagels|2909 e 12th st, austin, tx 78702": {
+  "lat": 30.275668,
+  "lon": -97.7068366
+ },
+ "nates's baked goods|401 orchard st suite b, austin, tx 78703": {
+  "lat": 30.271455,
+  "lon": -97.759231
+ },
+ "neighbors & friends|5000 burnet rd, austin, tx 78756": {
+  "lat": 30.321172,
+  "lon": -97.7395329
+ },
+ "neighbors dog park atx, coffee shop|5609 s congress ave #220, austin, tx 78745": {
+  "lat": 30.2037733,
+  "lon": -97.7744409
+ },
+ "neon belly|8312 burnet rd unit 101, austin, tx 78757": {
+  "lat": 30.3638979,
+  "lon": -97.7293325
+ },
+ "noble joe|southshore eatery food truck park, 1620 e riverside dr, austin, tx 78741": {
+  "lat": 30.245185,
+  "lon": -97.73032
+ },
+ "nomadic outpost|3505 country white ln, austin, tx 78749": {
+  "lat": 30.2213071,
+  "lon": -97.8265246
+ },
+ "once over|2009 s 1st st, austin, tx 78704": {
+  "lat": 30.2448093,
+  "lon": -97.7569898
+ },
+ "palomino|4136 e 12th st, austin, tx 78721": {
+  "lat": 30.2793122,
+  "lon": -97.687496
+ },
+ "palomino coffee roaster|2023 airport blvd, austin, tx 78722": {
+  "lat": 30.2843053,
+  "lon": -97.7042823
+ },
+ "paperboy|1203 e 11th st, austin, tx 78702": {
+  "lat": 30.2684502,
+  "lon": -97.7275658
+ },
+ "parakeet coffee|12000 menchaca rd building 2 suite d, austin, tx 78748": {
+  "lat": 30.1441097,
+  "lon": -97.834591
+ },
+ "paris baguette|110 jacob fontaine ln, austin, tx 78752": {
+  "lat": 30.3263391,
+  "lon": -97.7152896
+ },
+ "patika|2159 s lamar blvd, austin, tx 78704": {
+  "lat": 30.2474025,
+  "lon": -97.7726212
+ },
+ "penelope's cafe by el meson|2036 s lamar blvd, austin, tx 78704": {
+  "lat": 30.248961,
+  "lon": -97.7689367
+ },
+ "pershing coffee staples|2501 e 5th st., austin, tx 78702": {
+  "lat": 30.2576195,
+  "lon": -97.7150139
+ },
+ "plaza colombian|3842 s congress ave, austin, tx 78704": {
+  "lat": 30.224609,
+  "lon": -97.763345
+ },
+ "prana atx|1623 e 7th st, austin, tx 78702": {
+  "lat": 30.2630255,
+  "lon": -97.7244255
+ },
+ "praxis|114 linden st, austin, tx 78702": {
+  "lat": 30.2530309,
+  "lon": -97.7107872
+ },
+ "progress coffee|3421 n interstate hwy 35, austin, tx 78722": {
+  "lat": 30.2920155,
+  "lon": -97.7217714
+ },
+ "proud mary coffee|2043 s lamar blvd, austin, tx 78704": {
+  "lat": 30.248307,
+  "lon": -97.769376
+ },
+ "pura vida|900 springdale rd, austin, tx 78702": {
+  "lat": 30.2610723,
+  "lon": -97.6987516
+ },
+ "quacks bakery|411 e 43rd st, austin, tx 78751": {
+  "lat": 30.3046677,
+  "lon": -97.7265695
+ },
+ "quickie pickie|1208 e 11th st, austin, tx 78702": {
+  "lat": 30.2687162,
+  "lon": -97.7272452
+ },
+ "radio|4204 menchaca rd, austin, tx 78704": {
+  "lat": 30.23153,
+  "lon": -97.787775
+ },
+ "radio|3504 montopolis dr, austin, tx 78744": {
+  "lat": 30.207785,
+  "lon": -97.7152629
+ },
+ "radio|1115 e 11th st, austin, tx 78702": {
+  "lat": 30.2688045,
+  "lon": -97.7287506
+ },
+ "revival coffee|1405 e 7th st, austin, tx 78702": {
+  "lat": 30.2642837,
+  "lon": -97.7277618
+ },
+ "revolucion sa|207 san jacinto blvd suite 200, austin, tx 78701": {
+  "lat": 30.2641912,
+  "lon": -97.7412905
+ },
+ "rip coffee|4201 s congress ave #316, austin, tx 78745": {
+  "lat": 30.220417,
+  "lon": -97.7636176
+ },
+ "rock star bagels|1900 rosewood ave, austin, tx 78702": {
+  "lat": 30.269917,
+  "lon": -97.7188694
+ },
+ "rockman|2400 e cesar chavez st suite 200, austin, tx 78702": {
+  "lat": 30.254728,
+  "lon": -97.7167118
+ },
+ "rosewood social house|1309 rosewood ave, austin, tx 78702": {
+  "lat": 30.268558,
+  "lon": -97.7251435
+ },
+ "russells bakery|3339 hancock dr, austin, tx 78731": {
+  "lat": 30.332709,
+  "lon": -97.7601985
+ },
+ "sa ten coffee|916 springdale rd bldg 3, #101, austin, tx 78702": {
+  "lat": 30.261884,
+  "lon": -97.698106
+ },
+ "saludos coffee|5107 bruning ave, austin, tx 78751": {
+  "lat": 30.3143663,
+  "lon": -97.7184238
+ },
+ "san gines|2072 s lamar blvd, austin, tx 78704": {
+  "lat": 30.2485905,
+  "lon": -97.7702568
+ },
+ "sightseer coffee roaster|1905 s 1st st, austin, tx 78704": {
+  "lat": 30.2461681,
+  "lon": -97.7564734
+ },
+ "simona atx|2510 s congress ave, austin, tx 78704": {
+  "lat": 30.2381642,
+  "lon": -97.7561061
+ },
+ "specialized / spokesman south|440 e st elmo rd a2, austin, tx 78745": {
+  "failed": true
+ },
+ "speedball|1950 s i-35 frontage rd, austin, tx 78704": {
+  "lat": 30.2104378,
+  "lon": -97.7556045
+ },
+ "spokesman|6015 dillard cir #b, austin, tx 78752": {
+  "lat": 30.3259723,
+  "lon": -97.7170784
+ },
+ "spokesman|440 e st elmo rd a2, austin, tx 78745": {
+  "lat": 30.3259723,
+  "lon": -97.7170784
+ },
+ "spread & co|2406 manor rd suite b, austin, tx 78722": {
+  "lat": 30.2849425,
+  "lon": -97.716882
+ },
+ "square peg|104 e 31st st unit b, austin, tx 78705": {
+  "lat": 30.2952161,
+  "lon": -97.736511
+ },
+ "st benedict coffee company|979 springdale rd, austin, tx 78702": {
+  "lat": 30.2625839,
+  "lon": -97.6960711
+ },
+ "st elmo brewing|8110 springdale rd, austin, tx 78724": {
+  "lat": 30.3259576,
+  "lon": -97.6577512
+ },
+ "stargazer|979 springdale rd, austin, tx 78702": {
+  "lat": 30.2625839,
+  "lon": -97.6960711
+ },
+ "stouthaus coffee|7800 s 1st st, austin, tx 78745": {
+  "lat": 30.1851928,
+  "lon": -97.7921501
+ },
+ "stouthaus coffee pub|4715 s lamar blvd #102, sunset valley, tx 78745": {
+  "lat": 30.2326031,
+  "lon": -97.811378
+ },
+ "strangelove coffee|2614 e cesar chavez st, austin, tx 78702": {
+  "lat": 30.253856,
+  "lon": -97.7144375
+ },
+ "streamway|4209 airport blvd, austin, tx 78722": {
+  "lat": 30.2966152,
+  "lon": -97.7076628
+ },
+ "swedish hill bakery|1128 w 6th st, austin, tx 78703": {
+  "lat": 30.2728196,
+  "lon": -97.7568072
+ },
+ "swedish hill bakery|1804 s 1st st, austin, tx 78704": {
+  "lat": 30.247172,
+  "lon": -97.7561628
+ },
+ "swedish hill bakery|415 colorado st unit 102, austin, tx 78701": {
+  "lat": 30.2670874,
+  "lon": -97.7442433
+ },
+ "take care coffee|1100 kingsbury st, austin, tx 78703": {
+  "lat": 30.2817157,
+  "lon": -97.7524056
+ },
+ "talisman coffee|5811 manor rd, austin, tx 78723": {
+  "lat": 30.305872,
+  "lon": -97.6797482
+ },
+ "teal house|2304 s congress ave, austin, tx 78704": {
+  "lat": 30.2399075,
+  "lon": -97.7531535
+ },
+ "terrible love|3908 avenue b, austin, tx 78751": {
+  "lat": 30.3040846,
+  "lon": -97.7359712
+ },
+ "texas coffee traders|3223 e 7th st, austin, tx 78702": {
+  "lat": 30.257702,
+  "lon": -97.7048965
+ },
+ "texas french bread|2900 rio grande st, austin, tx 78705": {
+  "lat": 30.29619,
+  "lon": -97.744021
+ },
+ "the cualdron|2402 san gabriel st, austin, tx 78705": {
+  "lat": 30.288448,
+  "lon": -97.747951
+ },
+ "the loren|1211 w riverside dr, austin, tx 78704": {
+  "lat": 30.264101,
+  "lon": -97.7564
+ },
+ "the perch atx|74 trinity st, austin, tx 78701": {
+  "lat": 30.260582,
+  "lon": -97.7417677
+ },
+ "the salty|2000 s congress ave, austin, tx 78704": {
+  "lat": 30.2441815,
+  "lon": -97.75211
+ },
+ "the violet crown|7100 woodrow ave ste 100, austin, tx 78757": {
+  "lat": 30.3427979,
+  "lon": -97.7258492
+ },
+ "thunderbird|2200 manor rd, austin, tx 78722": {
+  "lat": 30.2844195,
+  "lon": -97.7194019
+ },
+ "tiny grocer|4300 speedway suite 101, austin, tx 78751": {
+  "lat": 30.3070731,
+  "lon": -97.7298576
+ },
+ "tiny's milk and cookies|1515 w 35th st building c, austin, tx 78703": {
+  "lat": 30.3066005,
+  "lon": -97.7504025
+ },
+ "try hard|1115 e 11th st, austin, tx 78702": {
+  "lat": 30.2688045,
+  "lon": -97.7287506
+ },
+ "two hands|1011 s congress ave suite 170, austin, tx 78704": {
+  "lat": 30.2562197,
+  "lon": -97.7471315
+ },
+ "ufo coffee & tea|2307 1/2 manor rd, austin, tx 78722": {
+  "lat": 30.2870091,
+  "lon": -97.7021753
+ }
+}

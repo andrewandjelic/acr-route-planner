@@ -1,0 +1,17 @@
+{
+  "name": "acr-route-planner",
+  "version": "0.1.0",
+  "description": "Austin Coffee Ride route planner - generates safe group-ride routes to coffee shops",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true,
+  "license": "MIT"
+}

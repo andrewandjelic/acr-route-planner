@@ -1,0 +1,33 @@
+# Only what the planner needs at runtime goes into the image.
+node_modules
+.git
+.claude
+activities
+routes-other
+exports
+docs
+scripts
+tools
+*.out
+*.geojson
+wz_*.json
+dtapi.js
+dtx.js
+server.before-*.js
+Start Planner.*
+Dockerfile
+fly.toml
+data/*
+!data/rides.csv
+!data/route-curation.json
+!data/avoid-corridors.json
+!data/highways.json
+!data/launches-bridge.json
+!data/signals.json
+!data/parking.json
+!data/regroup-spots.json
+!data/arterials.json
+!data/river.json
+!data/acr.brf
+!data/shop-coords.json
+LICENSE

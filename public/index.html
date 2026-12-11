@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACR Route Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" type="image/png" href="img/acr-logo.png">
+</head>
+<body>
+<aside id="panel" aria-label="Route planner">
+  <header class="panel-head">
+    <div class="brand">
+      <img class="brand-logo" src="img/acr-logo.png" alt="Austin Coffee Ride" width="52" height="52">
+      <div>
+        <h1>Route Planner</h1>
+        <p>Safe Friday loops that end at coffee</p>
+      </div>
+    </div>
+    <button id="help-btn" class="icon-btn" type="button" title="How this works" aria-label="How this works">?</button>
+  </header>
+
+  <div class="panel-body" id="panel-body">
+    <!-- Demo callout -->
+    <section class="demo-callout" id="demo-callout">
+      <strong class="demo-callout-title">New here? Watch the demo.</strong>
+      <button type="button" class="demo-callout-close" id="demo-dismiss" aria-label="Hide this">✕</button>
+      <p class="demo-callout-text">A hands-free, 2-minute tour: it plans a real ride and shows every feature, from closures to edit handles.</p>
+      <button type="button" class="btn btn-primary btn-sm demo-callout-start" id="demo-start">▶ Start the demo</button>
+    </section>
+
+    <!-- Step 1 -->
+    <section class="card" id="plan-card">
+      <h2><span class="step">1</span>Plan the ride</h2>
+      <form id="plan-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Start</span>
+          <select id="start"></select>
+        </label>
+        <div class="field">
+          <label class="field-label" for="shop">Coffee shop</label>
+          <div class="combo">
+            <input id="shop" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shop-menu"
+              placeholder="Search past shops, or type an address" spellcheck="false">
+            <ul id="shop-menu" class="combo-menu hidden" role="listbox"></ul>
+          </div>
+          <span class="field-hint" id="shop-hint">Pick a shop the club has visited, or type any Austin address.</span>
+        </div>
+        <label class="field">
+          <span class="field-label">Ride date</span>
+          <input id="date" type="date">
+          <span class="field-hint" id="date-hint">Used to check construction and street closures that day.</span>
+        </label>
+        <details id="notices" class="notices hidden">
+          <summary id="notices-summary">City notices</summary>
+          <ul id="notices-list"></ul>
+        </details>
+        <details class="advanced">
+          <summary>More options</summary>
+          <label class="field">
+            <span class="field-label">Length of brand-new loops: <output id="target-val">14.5 mi</output></span>
+            <input id="target" type="range" min="8" max="24" step="0.5" value="14.5">
+            <span class="field-hint">Only used when no proven ride passes near the shop. Proven rides keep their own length.</span>
+          </label>
+          <label class="field">
+            <span class="field-label">Routing rules for new sections</span>
+            <select id="profile">
+              <option value="acr" selected>ACR rules — roads first, no sidewalks or park paths</option>
+              <option value="safety">Stock “safety” profile</option>
+              <option value="trekking">Balanced</option>
+              <option value="fastbike">Most direct</option>
+            </select>
+          </label>
+        </details>
+        <button type="submit" class="btn btn-primary btn-block" id="go">Find routes</button>
+        <div id="progress" class="progress hidden" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="progress-text">Working…</span>
+          <span id="progress-time" class="progress-time"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- First run -->
+    <section class="card welcome" id="welcome">
+      <h2>How it works</h2>
+      <ol class="how-steps">
+        <li><strong>Pick the start and the coffee shop.</strong> Any past ACR shop or a new address.</li>
+        <li><strong>The planner reuses rides the club already knows.</strong> It finds proven ACR routes from your start that pass near the shop and splices the coffee stop into the loop — late in the ride, never an out-and-back.</li>
+        <li><strong>Every route is checked</strong> against the club's safety rules, timing, and construction on the ride date.</li>
+        <li><strong>Adjust, then download the GPX</strong> and upload it to Strava.</li>
+      </ol>
+      <button type="button" class="btn btn-block" id="example-btn">Try it: Merit Coffee from Pfluger Bridge</button>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="results" class="hidden">
+      <h2><span class="step">2</span>Pick a route</h2>
+      <p class="section-hint" id="results-hint"></p>
+      <div id="cards" class="cards"></div>
+      <details id="library" class="library">
+        <summary>Other proven rides near this shop <span id="library-count"></span></summary>
+        <p class="fine">Preview a proven ride as the leader drew it, or use it as the base for this shop.</p>
+        <div id="library-list"></div>
+      </details>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="detail" class="hidden">
+      <h2><span class="step">3</span>Review before you publish</h2>
+      <div id="detail-body"></div>
+    </section>
+  </div>
+
+  <footer class="action-bar hidden" id="action-bar">
+    <div class="history">
+      <button id="undo" class="btn btn-ghost btn-sm" type="button" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button id="redo" class="btn btn-ghost btn-sm" type="button" disabled title="Redo (Ctrl+Y)">↷ Redo</button>
+    </div>
+    <button id="download" class="btn btn-go" type="button" title="Download a GPX file to upload to Strava">Download GPX</button>
+  </footer>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</aside>
+
+<main id="map" aria-label="Map"></main>
+
+<dialog id="help" aria-labelledby="help-title">
+  <form method="dialog" class="help-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+  <h2 id="help-title">How the ACR Route Planner works</h2>
+  <div class="help-demo">
+    <div><strong>See it in action</strong><span>A hands-free animated tour that plans a real ride (about 2 minutes).</span></div>
+    <button type="button" class="btn btn-primary" id="help-demo-start">▶ Start the demo</button>
+  </div>
+
+  <h3>The idea</h3>
+  <p>ACR rides are loops from a meeting spot that stop for coffee in the last third of the ride. Instead of inventing streets, the planner starts from <strong>proven rides</strong> — <span id="help-library"></span> — and splices your coffee shop into one that passes nearby. When no proven ride from your start passes the shop, it routes a new loop and tells you so.</p>
+
+  <h3>Reading a route</h3>
+  <ul class="help-list">
+    <li><span class="verdict verdict-ready">Ready</span> passes every check.</li>
+    <li><span class="verdict verdict-review">Review</span> something a ride leader should look at before publishing (an unproven highway crossing, a road closure, coffee arriving late…).</li>
+    <li><span class="verdict verdict-blocked">Blocked</span> breaks a club safety rule as drawn. Edit it or pick another route.</li>
+    <li><strong>Difficulty</strong> is one budget: miles + feet of climbing ÷ 100. A typical Friday is 3 peppers; long-and-flat and short-and-punchy both fit.</li>
+    <li><strong>Coffee time</strong> assumes a 7:00 roll-out at the usual group pace with regroups. The target is 8:00–8:35.</li>
+  </ul>
+
+  <h3>Club rules the planner enforces</h3>
+  <ul class="help-list" id="help-rules"></ul>
+  <p class="fine">Also: no sidewalks or footpaths (the group takes the road, including at intersections), no highways, only short easy gravel, highway crossings only where past rides crossed, and as little time on busy arterials as possible.</p>
+
+  <h3>Construction and closures</h3>
+  <p>For the ride date, the planner flags the City of Austin's right-of-way permits along the route (including Austin Energy and Austin Water work), special-event street closures (races, UT games), and recent city news about closures near landmarks the club uses.</p>
+  <p>These are <strong>flags only</strong>: they never change a route or block it. Most permits close lanes for part of the day, many stay open for a year or more, and a bike group can usually get past. Only a single-day street event during the ride window asks for a look. TxDOT roads (MoPac, I-35) aren't covered yet.</p>
+
+  <h3>Editing</h3>
+  <ul class="help-list">
+    <li>Click the selected route on the map to add a handle, then drag it onto the street you want. Right-click a handle to remove it.</li>
+    <li>Click a <span class="mk-crossing lg-badge">HWY</span> marker to see which rides crossed there, or to avoid that crossing.</li>
+    <li>Every change can be undone (Ctrl+Z) and redone (Ctrl+Y).</li>
+    <li>Edits never cut out the coffee stop, and the Pfluger Bridge start and finish always follow the club's usual path.</li>
+  </ul>
+
+  <h3>Map symbols</h3>
+  <ul class="help-list symbols">
+    <li><span class="mk-signal lg-inline"></span> Traffic signal &nbsp; <span class="mk-stop lg-inline"></span> Stop sign</li>
+    <li><span class="mk-crossing lg-badge">HWY</span> Highway crossing (red = not proven)</li>
+    <li><span class="mk-regroup lg-badge">P</span> Regroup spot (named spots always; parking lots when zoomed in)</li>
+    <li><span class="mk-closure lg-badge"><span>!</span></span> Construction or closure (red = full closure or event)</li>
+  </ul>
+
+  <p class="fine">Routing by BRouter, map data © OpenStreetMap contributors, closures from the City of Austin open data portal. The previous version of this page is at <a href="/classic/">/classic/</a>.</p>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

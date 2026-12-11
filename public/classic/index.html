@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACR Route Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sidebar">
+  <h1>☕ ACR Route Planner</h1>
+  <p class="tagline">SAFETY SAFETY SAFETY</p>
+
+  <label for="start">Start location</label>
+  <select id="start"></select>
+
+  <label for="shop-select">Coffee shop (from ride history)</label>
+  <select id="shop-select">
+    <option value="">— pick a shop or type an address below —</option>
+  </select>
+
+  <label for="shop-input">Or shop name / address</label>
+  <input id="shop-input" type="text" placeholder="e.g. Merit Coffee, 1200 S Lamar Blvd">
+
+  <label for="target">Target distance: <span id="target-val">14.5</span> mi</label>
+  <input id="target" type="range" min="8" max="24" step="0.5" value="14.5">
+
+  <label for="profile">Routing profile</label>
+  <select id="profile">
+    <option value="acr" selected>ACR custom (roads-first, no sidewalks/park paths)</option>
+    <option value="safety">Safety (stock BRouter)</option>
+    <option value="trekking">Trekking (balanced)</option>
+    <option value="fastbike">Fast bike (more direct)</option>
+  </select>
+
+  <button id="go">Generate route</button>
+
+  <div id="history-controls">
+    <button id="undo" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
+    <button id="redo" disabled title="Redo (Ctrl+Y)">↪ Redo</button>
+    <span id="hist-label" class="hint"></span>
+  </div>
+
+  <div id="status"></div>
+
+  <div id="proven" class="hidden">
+    <h2>⭐ Proven routes near this shop <span class="hint">(click to view)</span></h2>
+    <div id="proven-list"></div>
+  </div>
+
+  <div id="stats" class="hidden">
+    <h2 id="cand-header">Routes</h2>
+    <div id="candidates"></div>
+    <div id="envelope-note"></div>
+    <label class="toggle"><input type="checkbox" id="show-watch" checked> Watch intersections (🚦 signal · 🛑 stop · ⚠️ uncontrolled) &amp; highway crossings (🌉 proven · 🚨 unproven)</label>
+    <label class="toggle"><input type="checkbox" id="show-regroup" checked> Regroup spots (🅿️ curated &amp; candidate lots)</label>
+    <button id="extend">➕ Extend selected route ~2 mi</button>
+    <button id="download">⬇ Download GPX (for Strava upload)</button>
+  </div>
+
+  <div class="footer">
+    Envelope from 249 rides: median 14.6 mi / 476 ft.<br>
+    Routing: BRouter · Map: OpenStreetMap
+  </div>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
