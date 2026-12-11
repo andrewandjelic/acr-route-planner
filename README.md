@@ -9,13 +9,34 @@ You don't need a Strava account or any keys. The planner needs:
 - **Node.js 18 or newer.** Get the "LTS" installer from [nodejs.org](https://nodejs.org/en/download). The launcher checks for it and opens that page if it's missing.
 - **An internet connection.** Routing, address search, closures and the map all come from public services.
 
-Then:
+### Windows
 
 1. On this repository's GitHub page, click **Code → Download ZIP**, and unzip it somewhere you'll find it again.
-2. Start it:
-   - **Windows:** double-click **`Start Planner.cmd`**. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
-   - **Mac:** double-click **`Start Planner.command`**. The first time, macOS may say it can't verify the developer: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+2. Double-click **`Start Planner.cmd`**. If Windows shows "Windows protected your PC", click **More info → Run anyway**.
 3. The first start installs what the planner needs (about a minute). After that it opens in your browser at http://localhost:5050.
+
+### Mac
+
+macOS blocks scripts downloaded through a browser ("not opened because Apple could not verify it is free of malware"). Downloading with Terminal avoids that. Open **Terminal** (Applications → Utilities) and paste:
+
+```bash
+cd ~ && curl -L https://github.com/andrewandjelic/acr-route-planner/archive/refs/heads/main.tar.gz | tar xz && open ~/acr-route-planner-main/"Start Planner.command"
+```
+
+That puts the planner in your home folder as `acr-route-planner-main` and starts it. The first start installs what the planner needs (about a minute), then it opens in your browser at http://localhost:5050. Next time, double-click **`Start Planner.command`** in that folder.
+
+Already downloaded the ZIP and got the malware warning? Either:
+
+- **Let it through once:** open **System Settings → Privacy & Security**, scroll down to the message about `Start Planner.command`, click **Open Anyway** and confirm with your password. (The button only shows up after you've tried to open the file.)
+- **Or clear the download flag in Terminal** (if the folder isn't in Downloads, type the start of the command, then drag the folder onto the Terminal window):
+
+  ```bash
+  xattr -dr com.apple.quarantine ~/Downloads/acr-route-planner-main
+  ```
+
+  Then double-click **`Start Planner.command`** again.
+
+### Both
 
 Leave the black Terminal window open while you plan; close it to stop the planner. To update, download the ZIP again (or `git pull` if you cloned it).
 
