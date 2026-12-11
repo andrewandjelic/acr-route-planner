@@ -107,8 +107,8 @@ async function init() {
   window.addEventListener('hashchange', () => fromHash(true));
 
   M.drawStarts(state.config.starts, $('start').value);
+  fromHash(false);   // may set the date from a shared link, so warm closures after it
   warmClosures();
-  fromHash(false);
 }
 
 function fillStarts(config) {
@@ -503,7 +503,10 @@ function fromHash(fromEvent) {
   const h = new URLSearchParams(location.hash.slice(1));
   if (!h.get('shop')) return;
   if (h.get('start') && [...$('start').options].some(o => o.value === h.get('start'))) $('start').value = h.get('start');
-  if (h.get('date')) $('date').value = h.get('date');
+  if (h.get('date') && h.get('date') !== $('date').value) {
+    $('date').value = h.get('date');
+    if (fromEvent) warmClosures();   // on first load init() warms after this
+  }
   const linked = state.shops.find(s => shopLabel(s) === h.get('shop'));
   if (linked) pickShop(linked);
   else { state.pickedShop = null; $('shop').value = h.get('shop'); updateShopHint(); }
