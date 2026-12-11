@@ -1790,6 +1790,27 @@ app.get('/api/config', (req, res) => {
   });
 });
 
+// Where the club has ridden: the coffee rides that define "familiar" for the
+// checks (same set as the familiarity grid), simplified for drawing. Rebuilt
+// when the curation changes which rides count.
+let riddenCache = null;
+app.get('/api/ridden', (req, res) => {
+  const rides = LIBRARY.filter(r => r.coffeeLike);
+  const key = rides.map(r => r.id).join(',');
+  if (!riddenCache || riddenCache.key !== key) {
+    const round = v => Math.round(v * 1e5) / 1e5;
+    riddenCache = {
+      key,
+      body: {
+        rides: rides.length,
+        lines: rides.map(r => rdp(r.pts.map(p => [p[1], p[0]]), 0.004).map(p => [round(p[0]), round(p[1])]))
+      }
+    };
+  }
+  res.set('Cache-Control', 'private, max-age=600');
+  res.json(riddenCache.body);
+});
+
 // Closures and city notices for a ride date (also warms the cache while the
 // leader fills in the rest of the form)
 app.get('/api/closures', async (req, res) => {

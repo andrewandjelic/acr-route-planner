@@ -4,7 +4,8 @@
 // start) and a Friday between next week and early March 2027, then walks the
 // whole tool: the form, more options, routing rules, how routes are built from
 // proven rides, verdicts and review, difficulty, coffee timing, safety and
-// logistics, closures, the map legend, edit handles, undo and download.
+// logistics, closures, the map legend, where the club has ridden, edit
+// handles, undo and download, and Explore mode for new roads.
 // Everything on screen is the real planner; the demo only drives it.
 import { $, el, prettyDate, isoDate } from './util.js';
 import * as M from './map.js';
@@ -373,6 +374,27 @@ export function createDemo(app) {
         }
       },
       {
+        title: 'Where the club has ridden',
+        text: 'The last legend row draws every proven coffee ride at once. Darker streets are ridden more often. This is what "familiar" means in the checks: busy roads and highway crossings on these lines are proven, anything off them is new to the club.',
+        target: () => $('map'),
+        async act() {
+          const map = M.getMap();
+          const box = document.querySelector('.legend-row input[data-key="ridden"]');
+          this.wasOn = !!(box && box.checked);
+          this.view = { center: map.getCenter(), zoom: map.getZoom() };
+          if (box) { await click(box); }
+          try { await M.showRidden(true); } catch { return; }
+          guard();
+          const b = M.riddenBounds();
+          if (b) map.flyToBounds(b, { padding: [20, 20], duration: 1.1 });
+          await sleep(1300);
+        },
+        async leave() {
+          if (!this.wasOn) M.showRidden(false);
+          if (this.view) M.getMap().setView(this.view.center, this.view.zoom, { animate: false });
+        }
+      },
+      {
         title: 'Edit handles',
         text: 'To move the route, click it on the map: a handle appears. Drag it onto the street you want and the route re-routes through it, keeping the coffee stop. Watch: this one moves the ride one block over, in a quiet neighborhood where either street works.',
         target: () => $('map'),
@@ -455,6 +477,19 @@ export function createDemo(app) {
           if (r.disabled || run.editMadeWorse) return; // a worse edit stays undone
           await click(r); r.click(); await sleep(900);
         }
+      },
+      {
+        title: 'Explore new roads',
+        text: 'Want somewhere new: a neighborhood the club hasn\'t ridden, or a different way to a familiar shop? Tick Explore new roads. It skips the proven rides and routes fresh loops that are free to leave the club\'s usual streets. The same safety checks run, but a busy road the club hasn\'t ridden is Review instead of Blocked, and a route with more than a mile of new roads is marked Review so a leader scouts it first. The brown ridden-roads layer comes on with the results so the new stretches stand out. Explore takes a minute or two, so the demo leaves it to you.',
+        target: () => $('explore').closest('.field'),
+        async act() {
+          const box = $('explore');
+          this.was = box.checked;
+          await click(box);
+          box.checked = true;
+          await sleep(1200);
+        },
+        async leave() { $('explore').checked = !!this.was; }
       },
       {
         title: 'Your turn',

@@ -85,7 +85,7 @@ export function renderResults(plan, selectedIdx, { onSelect }) {
   $('results-hint').textContent = plan.mode === 'proven'
     ? `Built from proven ACR rides that pass near ${shopName}. Best match first.`
     : plan.mode === 'explore'
-    ? `Explore mode: new loops to ${shopName}, free to leave the club's usual roads. Scout anything new before publishing.`
+    ? `Explore mode: new loops to ${shopName}, free to leave the club's usual roads. The brown lines on the map are where the club has ridden; anything off them is new, so scout it before publishing.`
     : `No proven ride passes near ${shopName}, so these loops were routed from scratch. Expect to edit them.`;
 
   plan.candidates.forEach((c, i) => {

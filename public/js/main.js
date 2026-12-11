@@ -70,6 +70,7 @@ async function init() {
     return;
   }
 
+  document.addEventListener('acr-toast', e => toast(e.detail, 'error'));
   $('date').value = nextFriday();
   $('date').addEventListener('change', warmClosures);
   $('start').addEventListener('change', () => M.drawStarts(state.config.starts, $('start').value));
@@ -278,6 +279,8 @@ async function plan() {
     state.history = []; state.histIdx = -1;
     snapshot('Found routes');
     renderAll({ fit: true });
+    // Explore: show where the club has ridden, so the new stretches stand out
+    if (p.mode === 'explore') M.showRidden(true).catch(() => {});
     $('welcome').classList.add('hidden');
     const count = k => verdicts.filter(v => v === k).length;
     const tally = [['ready', 'ready'], ['review', 'to review'], ['blocked', 'blocked']]

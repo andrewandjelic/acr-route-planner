@@ -1,10 +1,14 @@
 // Leaflet map: basemaps, route drawing, annotations, legend, edit handles.
 import { el, bearingDeg, cumulativeMiles } from './util.js';
+import { api } from './api.js';
 
 // Routes use cool colors; red/orange are reserved for problems (blocked
 // routes, closures) so a closure never reads as part of the route.
 export const ROUTE_COLORS = ['#1c64d6', '#7048e8', '#0b8a8a', '#c2255c', '#5c7cfa'];
 const BLOCKED_COLOR = '#c92a2a';
+// Roads the club has ridden: coffee brown, kept apart from the route colors.
+// Each ride is drawn faintly, so streets many rides share come out darker.
+const RIDDEN_COLOR = '#7a5a2b';
 
 let map, layers, lotsVisible = false;
 const toggles = {
@@ -12,8 +16,10 @@ const toggles = {
   crossings: true,
   regroups: true,
   closures: true,
-  starts: true
+  starts: true,
+  ridden: false
 };
+let riddenLoad = null; // the ridden-roads geometry, fetched the first time it's shown
 
 export function initMap() {
   map = L.map('map', { zoomControl: false }).setView([30.2672, -97.7431], 13);
@@ -32,7 +38,10 @@ export function initMap() {
     null, { position: 'topright' }).addTo(map);
   L.control.scale({ imperial: true, metric: false, position: 'bottomright' }).addTo(map);
 
+  // under the routes (overlayPane is 400) but above the tiles
+  map.createPane('ridden').style.zIndex = 350;
   layers = {
+    ridden: L.layerGroup(),
     starts: L.layerGroup().addTo(map),
     closures: L.layerGroup().addTo(map),
     routes: L.layerGroup().addTo(map),
@@ -376,7 +385,7 @@ function addLegend() {
     options: { position: 'bottomleft' },
     onAdd() {
       const row = (key, swatch, label, tip) => {
-        const input = el('input', { type: 'checkbox', checked: toggles[key] ? true : null });
+        const input = el('input', { type: 'checkbox', checked: toggles[key] ? true : null, 'data-key': key });
         input.addEventListener('change', () => setToggle(key, input.checked));
         return el('label', { class: 'legend-row', title: tip }, input, swatch, el('span', { text: label }));
       };
@@ -388,7 +397,8 @@ function addLegend() {
         row('crossings', el('span', { class: 'mk-crossing lg-inline lg-badge', text: 'HWY' }), 'Highway crossings', 'Where the route crosses a freeway or expressway'),
         row('regroups', el('span', { class: 'mk-regroup lg-inline lg-badge', text: 'P' }), 'Regroup spots', 'Named spots always; nearby parking lots when zoomed in'),
         row('closures', el('span', { class: 'mk-closure lg-inline lg-badge' }, el('span', { text: '!' })), 'Construction & closures', 'Closures and construction active on the ride date'),
-        row('starts', el('span', { class: 'mk-start lg-inline lg-dot' }), 'Start locations', 'The club\'s usual meeting spots')
+        row('starts', el('span', { class: 'mk-start lg-inline lg-dot' }), 'Start locations', 'The club\'s usual meeting spots'),
+        row('ridden', el('span', { class: 'lg lg-ridden' }), 'Where the club has ridden', 'Every proven coffee ride. Darker streets are ridden more often. Roads off these lines are new to the club.')
       );
       const setOpen = open => { box.classList.toggle('collapsed', !open); title.setAttribute('aria-expanded', String(open)); };
       title.addEventListener('click', () => setOpen(box.classList.contains('collapsed')));
@@ -401,7 +411,47 @@ function addLegend() {
   new Legend().addTo(map);
 }
 
+// Show or hide the ridden-roads layer (also used by the demo). Resolves once
+// the lines are drawn; the legend checkbox follows.
+export async function showRidden(on) {
+  toggles.ridden = on;
+  const box = document.querySelector('.legend-row input[data-key="ridden"]');
+  if (box) box.checked = on;
+  if (!on) { map.removeLayer(layers.ridden); return; }
+  map.addLayer(layers.ridden);
+  if (!riddenLoad) {
+    riddenLoad = api.ridden().then(data => {
+      const renderer = L.canvas({ pane: 'ridden' });
+      for (const line of data.lines) {
+        layers.ridden.addLayer(L.polyline(line, { renderer, color: RIDDEN_COLOR, weight: 4, opacity: 0.28, interactive: false }));
+      }
+      return data;
+    }).catch(e => { riddenLoad = null; throw e; });
+  }
+  return riddenLoad;
+}
+// Where most of the riding is: a few long rides reach far out (Round Rock,
+// the Hill Country), so trim the outer 3% each way.
+export function riddenBounds() {
+  const lats = [], lons = [];
+  layers.ridden.eachLayer(l => { for (const p of l.getLatLngs()) { lats.push(p.lat); lons.push(p.lng); } });
+  if (!lats.length) return null;
+  lats.sort((a, b) => a - b); lons.sort((a, b) => a - b);
+  const q = (arr, f) => arr[Math.min(arr.length - 1, Math.floor(arr.length * f))];
+  return L.latLngBounds([q(lats, 0.03), q(lons, 0.03)], [q(lats, 0.97), q(lons, 0.97)]);
+}
+
 function setToggle(key, on) {
+  if (key === 'ridden') {
+    showRidden(on).catch(e => {
+      toggles.ridden = false;
+      map.removeLayer(layers.ridden);
+      const box = document.querySelector('.legend-row input[data-key="ridden"]');
+      if (box) box.checked = false;
+      document.dispatchEvent(new CustomEvent('acr-toast', { detail: `Couldn't load the club's rides: ${e.message}` }));
+    });
+    return;
+  }
   toggles[key] = on;
   if (key === 'regroups') {
     on ? map.addLayer(layers.regroups) : map.removeLayer(layers.regroups);

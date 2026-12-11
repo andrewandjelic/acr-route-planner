@@ -350,6 +350,8 @@ dialog#help p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
 .lg-badge.mk-closure { width: 22px; height: 18px; }
 .lg-badge.mk-closure::before { width: 11px; height: 11px; }
 .lg-badge.mk-closure span { font-size: 9px; }
+.lg-inline-line { display: inline-block; vertical-align: middle; margin-right: 4px; }
+.lg-ridden { width: 22px; height: 5px; border-radius: 3px; background: #7a5a2b; opacity: .55; }
 .lg-dot { width: 10px; height: 10px; border-radius: 50%; background: #868e96; border: 2px solid #fff; box-shadow: 0 0 0 1px #868e96; margin: 0 6px; }
 .route-hit { cursor: copy; }
 

@@ -24,6 +24,7 @@ const qs = params => new URLSearchParams(
 export const api = {
   config: () => getJSON('/api/config'),
   shops: () => getJSON('/api/shops'),
+  ridden: () => getJSON('/api/ridden'),
   geocode: q => getJSON(`/api/geocode?${qs({ q })}`),
   plan: p => getJSON(`/api/plan?${qs(p)}`),
   nearby: p => getJSON(`/api/nearby?${qs(p)}`),
